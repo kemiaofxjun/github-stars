@@ -1,6 +1,6 @@
 ---
 project: Friend-Circle-Lite
-stars: 241
+stars: 239
 description: |-
     🐱一个精简版，无后端，且仅利用github action运行的精简版友链朋友圈程序，兼容fc的json格式信息，同时支持推送友圈更新，支持他人订阅个人站点并在更新时发送邮箱推送。
 url: https://github.com/willow-god/Friend-Circle-Lite
@@ -18,6 +18,15 @@ url: https://github.com/willow-god/Friend-Circle-Lite
 友链朋友圈简单版，实现了[友链朋友圈](https://github.com/Rock-Candy-Tea/hexo-circle-of-friends)的基本功能，能够定时爬取rss文章并输出有序内容，为了较好的兼容性，输入格式与友链朋友圈的json格式一致，为了轻量化，暂不支持从友链页面自动爬取，下面会附带`hexo-theme-butterfly`主题的解决方案，其他主题可以类比。
 
 ## 开发进度
+
+### 2026-11-04 - 邮件推送、CI/CD 与结构整理
+
+- **目录分层**：配置加载、RSS 探测/解析/追踪、输出处理/合并、SQLite 存储按职责拆分到独立模块，移除根目录下仅用于转发导入的兼容文件；邮件模板统一放入 `templates/`。
+- **入口整理**：`run.py` 只负责调用 `friend_circle_lite.cli.main`，应用编排集中在 `friend_circle_lite/application.py`。
+- **友圈邮件推送**：实现 `email_push`，按 `cron` 计划把本轮全部友圈文章整理成 HTML/纯文本邮件发送给指定邮箱，并用 SQLite 记录已发送的计划时间，避免重复推送。
+- **CI/CD**：新增 `ci.yml`，在 push / PR 以及定时任务前执行 `ruff` 与 `pytest`；定时抓取任务通过 `needs: quality-checks` 由测试结果把关，并增加并发控制与超时。
+- **数据库整理**：集中维护 SQLite schema，新增通用 `app_state` 状态表，移除长期未使用的 `fail_count` 列，避免运行时与诊断逻辑的 schema 漂移。
+- **空标题过滤**：RSS 解析阶段直接丢弃无标题文章；写入 `all.json` 前会再次兜底过滤合并数据中的无标题文章，并同步修正文章统计数。
 
 ### 2026-06-27 - 检测缓存与重试节奏整理
 
@@ -338,17 +347,43 @@ link_check.enable_backlink_check=false
   ["站点名称", "站点地址", "友链页地址", "头像地址"]
   ```
 
-- **邮箱推送功能配置**
+- **友圈邮件推送配置**
 
-  暂未实现，预留用于将每天的友链文章更新推送给指定邮箱。
+  按计划时间把本轮抓取到的全部友圈文章整理成一封邮件，发送给指定邮箱，适合作者本人订阅自己的友圈摘要。
 
   ```yaml
   email_push:
     enable: false
     to_email: recipient@example.com
     subject: "今天的 RSS 订阅更新"
-    body_template: "rss_template.html"
+    body_template: "./templates/rss_template.html"
+    cron: "0 8 * * *"
+    max_articles: 50
   ```
+
+  `enable`：是否启用。
+
+  `to_email`：收件邮箱，通常填写作者本人。
+
+  `subject`：邮件主题。
+
+  `body_template`：HTML 模板路径，默认 `./templates/rss_template.html`；也可以只写文件名，程序会自动到 `templates/` 下查找。
+
+  `cron`：标准 5 段 cron 表达式（分 时 日 月 周），按 `Asia/Shanghai` 时区解释。例如 `0 8 * * *` 表示每天 08:00。
+
+  `max_articles`：单封邮件最多展示的文章数，默认 50。超出部分会在邮件中提示，避免超过 Gmail 约 102KB 的邮件截断阈值。
+
+  > **关于执行时间**：GitHub Action 默认每 4 小时运行一次，无法精确在 cron 分钟触发。程序会在“计划时间之后的下一次运行”发送邮件，并把已发送的计划时间记录到 SQLite。同一个计划时间不会重复发送；如果发送失败，下次运行会自动重试。首次启用时只建立时间基线，不会立刻补发历史摘要。
+
+  邮件发送依赖下方 SMTP 配置，密码请通过 `SMTP_PWD` Secret 或环境变量提供。模板渲染失败或模板缺失时会自动退化为纯文本邮件。
+
+  两套邮件模板都使用表格布局、内联样式、系统字体与 `bgcolor` 兜底，不依赖外部图片、脚本或 Web 字体，并针对移动端与深色模式做了适配。可以在本地生成示例预览：
+
+  ```bash
+  python scripts/render_email_preview.py
+  ```
+
+  然后打开 `docs/email-preview/index.html` 查看渲染效果。
 
 - **邮箱 issue 订阅功能配置**
 
@@ -360,18 +395,18 @@ link_check.enable_backlink_check=false
     github_username: willow-god
     github_repo: Friend-Circle-Lite
     your_blog_url: https://blog.liushen.fun/
-    email_template: "./push_templates/default.html"
+    email_template: "./templates/article_notify.html"
     website_info:
       title: "清羽飞扬"
   ```
 
   `enable`：开启或关闭，如果没有配置请关闭。
 
-  `github_username`：GitHub 用户名，用来拼接 GitHub API 地址。
-
-  `github_repo`：仓库名称，作用同上。
+  `github_username` / `github_repo`：仅在无法从环境变量解析仓库时作为兜底。GitHub Actions 会自动提供 `GITHUB_REPOSITORY`（`owner/repo`），程序会优先使用它；本地或其他 CI 可以用 `FCL_REPO` 显式覆盖。因此 fork 后通常不需要修改这两项。
 
   `your_blog_url`：用来定时检测是否有最新文章，请确保你的网站可以被 FCLite 抓取到。
+
+  > **升级不会重发历史文章**：文章追踪快照保存在 `article_tracking` 表，表结构和去重字段（`link` / `title` / `published`）保持不变。升级后首次运行会继续读取已有快照，只发送真正的新文章；如果缓存文件丢失，则按首次运行处理并跳过本次推送，不会补发历史文章。
 
 - **SMTP 配置**
 
