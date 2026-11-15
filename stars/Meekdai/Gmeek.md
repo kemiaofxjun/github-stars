@@ -1,6 +1,6 @@
 ---
 project: Gmeek
-stars: 2379
+stars: 2382
 description: |-
     Gmeek is a Blog All in Github
 url: https://github.com/Meekdai/Gmeek

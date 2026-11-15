@@ -2,7 +2,7 @@
 project: haydenbleasel
 stars: 191
 description: |-
-    The README.md for my public profile.
+    I’m an Australian software engineer and product designer.
 url: https://github.com/haydenbleasel/haydenbleasel
 ---
 
