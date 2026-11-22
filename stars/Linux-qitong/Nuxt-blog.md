@@ -1,6 +1,6 @@
 ---
 project: Nuxt-blog
-stars: 6
+stars: 7
 description: |-
     mydev分支新博客主题，开源中游，更多修改参考仓库链接
 url: https://github.com/Linux-qitong/Nuxt-blog

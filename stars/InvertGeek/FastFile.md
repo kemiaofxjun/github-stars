@@ -1,6 +1,6 @@
 ---
 project: FastFile
-stars: 77
+stars: 78
 description: |-
     免费文件直链(安卓端)
 url: https://github.com/InvertGeek/FastFile

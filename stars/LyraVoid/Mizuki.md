@@ -1,6 +1,6 @@
 ---
 project: Mizuki
-stars: 1890
+stars: 1886
 description: |-
     Next-Gen Material Design 3 Blog Theme (Astro Powered)
 url: https://github.com/LyraVoid/Mizuki

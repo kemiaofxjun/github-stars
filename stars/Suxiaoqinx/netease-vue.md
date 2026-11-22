@@ -1,6 +1,6 @@
 ---
 project: netease-vue
-stars: 51
+stars: 50
 description: |-
     null
 url: https://github.com/Suxiaoqinx/netease-vue

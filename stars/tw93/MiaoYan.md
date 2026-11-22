@@ -1,6 +1,6 @@
 ---
 project: MiaoYan
-stars: 8780
+stars: 8804
 description: |-
     ⛷ A light, native Markdown notebook for Mac, iPhone and iPad.
 url: https://github.com/tw93/MiaoYan
@@ -28,22 +28,15 @@ url: https://github.com/tw93/MiaoYan
 - **Focused**: Folders, notes, and editor in three columns, with dark mode and no plugin system to maintain
 - **Native**: Built with Swift 6, lighter than web wrappers, with 60fps scroll sync in split preview
 - **Capable**: Wikilinks, LaTeX, Mermaid, version history, auto-formatting, and PPT presentations built in
-- **Portable**: The iPhone and iPad apps are on the [App Store](https://apps.apple.com/app/miaoyan/id6759252269), one purchase covers them and the Mac, and they open the same iCloud Drive folder, so you can keep writing on your phone and tablet
+- **Portable**: The iPhone and iPad apps are on the [App Store](https://apps.apple.com/app/miaoyan/id6759252269), one purchase covers them and the Mac, and they open the same iCloud Drive folder, so you can keep writing on your phone and tablet, share a note as an image, or start one from a widget, Siri or Shortcuts
 
 ## Installation
 
-1. **App Store** (recommended, one purchase for iPhone, iPad and Mac, automatic updates):
+Get it on the App Store, one purchase for iPhone, iPad and Mac, with automatic updates:
 
-   <a href="https://apps.apple.com/app/miaoyan/id6759252269"><img src="https://cdn.tw93.fun/uPic/C3Renh.png" width="160" alt="Download on the Mac App Store" /></a>
+<a href="https://apps.apple.com/app/miaoyan/id6759252269"><img src="https://cdn.tw93.fun/uPic/C3Renh.png" width="160" alt="Download on the Mac App Store" /></a>
 
-2. **Homebrew**:
-   ```bash
-   brew install --cask miaoyan
-   ```
-
-3. **GitHub Releases**: download the latest DMG from [GitHub Releases](https://github.com/tw93/MiaoYan/releases/latest) (macOS 12.0+)
-
-Homebrew and GitHub Releases install the same free, open-source Mac app, which keeps being developed. If you only write on a Mac, the open-source version is enough; to keep writing on iPhone and iPad, get the App Store version.
+The open-source Mac app is also available through Homebrew (`brew install --cask miaoyan`) or [GitHub Releases](https://github.com/tw93/MiaoYan/releases/latest) (macOS 12.0+).
 
 ## Sync with Nutstore or Other Cloud Drives
 
