@@ -1,8 +1,8 @@
 ---
 project: vuepress-theme-plume
-stars: 496
+stars: 499
 description: |-
-    A vuepress theme.  Simple, feature-rich,  document & blog
+    An easy-to-use, feature-rich blog & documentation theme for VuePress 2 — collections, series, permalinks, encryption, enhanced Markdown & code blocks, icons, charts, media embeds, local search and LLMs text.
 url: https://github.com/pengzhanbo/vuepress-theme-plume
 ---
 
@@ -175,7 +175,7 @@ npm run docs:build
 
 开发要求：
 
-- Node.js 22.22.0+
+- Node.js 22.12.0+
 - pnpm 12.6.0+
 
 本地开发：

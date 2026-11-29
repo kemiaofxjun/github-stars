@@ -1,6 +1,6 @@
 ---
 project: about-page
-stars: 22
+stars: 23
 description: |-
     Just a personal page
 url: https://github.com/auroursa/about-page

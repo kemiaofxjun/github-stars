@@ -1,6 +1,6 @@
 ---
 project: valaxy
-stars: 1127
+stars: 1131
 description: |-
     🌌 为表达而生的静态博客框架 · A static blog framework for your voice. Vue 3 + Vite, AI-ready (Skills / MCP / llms.txt)
 url: https://github.com/YunYouJun/valaxy

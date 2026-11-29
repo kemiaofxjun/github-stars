@@ -1,6 +1,6 @@
 ---
 project: astro-theme-pure
-stars: 1132
+stars: 1139
 description: |-
     ⭐ A simple, fast and powerful blog & document theme built by Astro
 url: https://github.com/cworld1/astro-theme-pure

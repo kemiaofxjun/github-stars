@@ -1,6 +1,6 @@
 ---
 project: SaveAny-Bot
-stars: 2610
+stars: 2621
 description: |-
     Save Any Telegram File to Anywhere 📂 (Alist, Disk, Webdav, S3, Rclone...) . Support restrict saving content and files beyond telegram.
 url: https://github.com/krau/SaveAny-Bot
@@ -34,6 +34,7 @@ url: https://github.com/krau/SaveAny-Bot
 - Multi-user support
 - Auto organize files based on storage rules
 - Watch specified chats and auto-save messages, with filters
+- Upload local files from the web console to any configured storage
 - Transfer files between different storage backends
 - Integrate with yt-dlp to download and save media from 1000+ websites
 - Aria2 integration to download files from URLs/magnets and save to storages
@@ -113,3 +114,4 @@ If this project is helpful to you, consider sponsoring me via:
 - [![Group](https://img.shields.io/badge/ProjectSaveAny-Group-blue)](https://t.me/ProjectSaveAny)
 - [![Discussion](https://img.shields.io/badge/Github-Discussion-white)](https://github.com/krau/saveany-bot/discussions)
 - [![PersonalChannel](https://img.shields.io/badge/Krau-PersonalChannel-cyan)](https://t.me/acherkrau)
+
