@@ -1,6 +1,6 @@
 ---
 project: skill-icons
-stars: 13477
+stars: 13502
 description: |-
     Showcase your skills on your Github readme or resumé with ease ✨
 url: https://github.com/tandpfun/skill-icons

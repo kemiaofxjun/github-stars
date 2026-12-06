@@ -1,6 +1,6 @@
 ---
 project: GithubStarsManager
-stars: 3937
+stars: 4012
 description: |-
     AI-powered GitHub stars manager with semantic search, auto-categorization, and release tracking
 url: https://github.com/AmintaCCCP/GithubStarsManager

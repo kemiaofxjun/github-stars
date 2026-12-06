@@ -1,6 +1,6 @@
 ---
 project: Gwitter
-stars: 354
+stars: 355
 description: |-
     Turn GitHub Issues into your personal microblog platform
 url: https://github.com/SimonAKing/Gwitter

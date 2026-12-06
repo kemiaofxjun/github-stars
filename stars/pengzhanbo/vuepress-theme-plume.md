@@ -1,6 +1,6 @@
 ---
 project: vuepress-theme-plume
-stars: 499
+stars: 500
 description: |-
     An easy-to-use, feature-rich blog & documentation theme for VuePress 2 — collections, series, permalinks, encryption, enhanced Markdown & code blocks, icons, charts, media embeds, local search and LLMs text.
 url: https://github.com/pengzhanbo/vuepress-theme-plume

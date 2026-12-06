@@ -1,6 +1,6 @@
 ---
 project: blinko
-stars: 11258
+stars: 11278
 description: |-
     An open-source, self-hosted personal AI note tool prioritizing privacy, built using TypeScript .
 url: https://github.com/blinkospace/blinko

@@ -1,6 +1,6 @@
 ---
 project: snk
-stars: 6208
+stars: 6212
 description: |-
     🟩⬜ Generates a snake game from a github user contributions graph and output a screen capture as animated svg or gif
 url: https://github.com/Platane/snk

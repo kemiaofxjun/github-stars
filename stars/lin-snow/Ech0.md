@@ -1,6 +1,6 @@
 ---
 project: Ech0
-stars: 2138
+stars: 2147
 description: |-
     Ech0 – An open-source, self-hosted lightweight publishing platform for personal idea sharing.
 url: https://github.com/lin-snow/Ech0

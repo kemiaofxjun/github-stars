@@ -1,6 +1,6 @@
 ---
 project: billd-desk
-stars: 9697
+stars: 9836
 description: |-
     基于Vue3 + WebRTC + Nodejs + Flutter搭建的远程桌面控制、游戏串流
 url: https://github.com/galaxy-s10/billd-desk

@@ -1,8 +1,8 @@
 ---
 project: meting
-stars: 482
+stars: 480
 description: |-
-    🍰 强大的音乐 API 框架 • 网易云 • QQ音乐 • 酷狗 • 酷我
+    🍰 聚合音乐 API 框架，已接入网易云音乐、QQ 音乐、酷狗音乐和酷我音乐
 url: https://github.com/ELDment/meting
 ---
 
@@ -12,13 +12,13 @@ url: https://github.com/ELDment/meting
   <img src="https://user-images.githubusercontent.com/2666735/30165599-36623bea-93a6-11e7-8956-1ddf99ce0e6f.png" alt="Meting">
 </p>
 
-> Meting 是一个面向 PHP 的多平台音乐接口框架。
+> 🍰 聚合音乐 API 框架，已接入网易云音乐、QQ 音乐、酷狗音乐和酷我音乐
 
 ### 主要特性
 
-- **多平台支持**。可查询网易云音乐、QQ 音乐、酷狗音乐和酷我音乐。
-- **单文件集成**。引入一个 PHP 文件即可使用，无需安装第三方软件包。
-- **统一格式**。不同平台的歌曲可转换为同一组字段。
+- **多平台支持** - 支持网易云音乐、QQ 音乐、酷狗音乐和酷我音乐四大主流音乐平台。
+- **单文件集成** - 引入一个 PHP 文件即可使用，无需安装第三方软件包。
+- **统一格式** - 不同平台的歌曲可转换为同一组字段。
 
 ## 运行要求
 
@@ -95,5 +95,5 @@ foreach (json_decode($result, true) as $song) {
 
 ## 相关项目
 
-- [metowolf/Meting](https://github.com/metowolf/Meting/tree/archive/php)
+- [metowolf/Meting](https://github.com/metowolf/Meting)
 
