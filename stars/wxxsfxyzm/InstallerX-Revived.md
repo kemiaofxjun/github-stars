@@ -1,6 +1,6 @@
 ---
 project: InstallerX-Revived
-stars: 7839
+stars: 7992
 description: |-
     More Expressive InstallerX !
 url: https://github.com/wxxsfxyzm/InstallerX-Revived

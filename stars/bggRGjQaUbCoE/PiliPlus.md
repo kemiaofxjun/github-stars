@@ -1,6 +1,6 @@
 ---
 project: PiliPlus
-stars: 21800
+stars: 22104
 description: |-
     PiliPlus
 url: https://github.com/bggRGjQaUbCoE/PiliPlus

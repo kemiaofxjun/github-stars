@@ -1,6 +1,6 @@
 ---
 project: github-immortality
-stars: 48
+stars: 49
 description: |-
     Dynamically generate stats for your GitHub readme
 url: https://github.com/IceEnd/github-immortality

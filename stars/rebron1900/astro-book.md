@@ -1,6 +1,6 @@
 ---
 project: astro-book
-stars: 19
+stars: 20
 description: |-
     null
 url: https://github.com/rebron1900/astro-book

@@ -1,6 +1,6 @@
 ---
 project: MediaCrawler
-stars: 72160
+stars: 72016
 description: |-
     该项目已永久停止维护，所有历史代码已彻底删除。This project is permanently discontinued and all source code has been deleted.
 url: https://github.com/NanmiCoder/MediaCrawler
@@ -8,15 +8,26 @@ url: https://github.com/NanmiCoder/MediaCrawler
 
 # MediaCrawler 项目停止维护与代码删除公告
 
-感谢大家一直以来对 MediaCrawler 项目的关注与支持。
-
-本项目最初开源的初衷，仅是记录个人学习数据采集与工程实践的过程，方便大家阅读源码、交流学习。随着项目影响力和传播范围不断扩大，作者已无法确保所有使用者都将相关代码严格用于学习研究。出于对数据隐私、平台规则以及合规风险的审慎考量，经慎重决定：
+**近期因收到相关平台的合规通知，要求下线并删除涉及数据采集的相关开源项目。** 出于对平台规则、数据隐私以及长期合规安全的尊重与审慎考量，很遗憾地向大家同步，经慎重决定：
 
 1. **永久停止维护与分发**：即日起，本仓库永久停止所有功能的开发、更新、维护及代码分发。
 2. **删除全部代码**：本仓库内的所有历史源代码、脚本、文档与演示内容均已彻底删除，仅保留本公告。
 3. **合规提醒**：作者不支持、不鼓励、也不参与任何形式的另建公开仓库、公开 Fork 传播或违规采集行为。请勿将任何历史代码或第三方副本用于违反法律法规、侵犯他人合法权益、破坏平台访问控制或商业滥用的用途。
 
-感谢理解与配合，江湖路远，有缘再见。
+本项目最初开源的初衷，仅是记录个人学习数据采集与工程实践的过程，方便大家**个人学习源代码、交流工程思路、一起技术成长**。随着项目影响力和传播范围不断扩大，已远超个人可控范围，走到今天这一步确实身不由己。感谢大家一路以来的关注、理解与配合。
+
+---
+
+### 🚀 我目前仍在维护的开源与 AI 项目
+
+未来我会在更安全、合规的 AI 与工程方向继续开源。以下是我目前正在维护的项目，希望能帮到大家，觉得好用也欢迎分享给更多朋友：
+
+- **[cc-haha](https://github.com/NanmiCoder/cc-haha)**：跨平台 Claude Code / AI Agent 桌面工作台，支持多 Agent 协作、技能市场与手机远程操控。
+- **[ModelDial](https://modeldial.com)**：AI 模型真任务实测榜单，用真实任务对比各大模型的效果、耗时与真实花费。
+- **[VibeBar](https://github.com/NanmiCoder/VibeBar)**：轻量桌面状态栏监控工具，一站式查看 6 大 AI 编程 CLI 的实时额度与 Token 统计。
+- **[dsh-agent-teams](https://github.com/NanmiCoder/dsh-agent-teams)**：DeepSeek Harness 的多智能体协作插件，一键组建多 Agent 团队并行协作。
+
+江湖路远，有缘再见。
 
 ---
 
@@ -50,14 +61,6 @@ url: https://github.com/NanmiCoder/MediaCrawler
     </tr>
     <tr>
       <td align="center" valign="middle">
-        <a href="https://mangoproxy.com/?utm_medium=partner&amp;utm_campaign=nanmicoder_github"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sponsors/mangoproxy_logo_dark.png"><img src="assets/sponsors/mangoproxy_logo.png" width="180" alt="MangoProxy"></picture></a>
-      </td>
-      <td valign="middle">
-        <a href="https://mangoproxy.com/?utm_medium=partner&amp;utm_campaign=nanmicoder_github">MangoProxy</a> 提供覆盖 200+ 国家的住宅、ISP、数据中心及移动代理网络，支持 HTTP(S)、SOCKS5、灵活轮换与 API 接入。使用优惠码 <code>CODER</code> 购买静态 ISP 代理可享 <strong>7% 优惠</strong>。👉 <a href="https://mangoproxy.com/?utm_medium=partner&amp;utm_campaign=nanmicoder_github">访问 MangoProxy</a>
-      </td>
-    </tr>
-    <tr>
-      <td align="center" valign="middle">
         <a href="https://www.thordata.com/?ls=dmr&amp;lk=dmr"><img src="assets/sponsors/thordata_logo.png" width="180" alt="ThorData"></a>
       </td>
       <td valign="middle">
@@ -71,11 +74,22 @@ url: https://github.com/NanmiCoder/MediaCrawler
 
 ## Notice of Permanent Discontinuation & Code Removal
 
-Thank you for your interest and support in MediaCrawler.
-
-This repository was originally created to share personal learning notes and source code for educational exchange. As its reach grew, it became impossible to ensure that all downstream usage remained strictly for learning purposes. Out of respect for privacy, platform rules, and compliance considerations:
+**Following a recent compliance notice from a relevant platform requesting the takedown and removal of data-collection open-source projects**, and out of respect for data privacy, platform rules, and long-term compliance considerations, I have made the following decision:
 
 1. **Permanent Discontinuation**: Development, maintenance, and code distribution for this repository are permanently discontinued.
 2. **Complete Code Deletion**: All source code, scripts, documentation, and commit history have been permanently deleted from this repository. Only this notice remains.
 3. **Compliance Reminder**: The author does not endorse any redistribution, unauthorized data collection, or misuse. Please do not use any historical code or third-party copies in violation of applicable laws, regulations, or platform terms of service.
+
+This repository was originally created to share personal engineering notes for **source-code study and technical growth**. Thank you for your understanding and support along the way.
+
+### 🚀 Projects I Am Actively Maintaining
+
+I continue building and open-sourcing in safer, compliant AI and engineering areas. Here are the projects I am currently maintaining—hope they help, and feel free to share them with others:
+
+- **[cc-haha](https://github.com/NanmiCoder/cc-haha)**: A cross-platform Claude Code / AI Agent desktop workspace with multi-agent collaboration, a skills marketplace, and mobile remote control.
+- **[ModelDial](https://modeldial.com)**: A real-world AI model benchmark leaderboard comparing leading models on quality, latency, and real cost.
+- **[VibeBar](https://github.com/NanmiCoder/VibeBar)**: A lightweight desktop tray monitor tracking live quotas and token usage across 6 AI coding CLIs.
+- **[dsh-agent-teams](https://github.com/NanmiCoder/dsh-agent-teams)**: A multi-agent collaboration plugin for DeepSeek Harness enabling parallel agent teams.
+
+Until our paths cross again.
 

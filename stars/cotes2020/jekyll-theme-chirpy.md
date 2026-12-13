@@ -1,6 +1,6 @@
 ---
 project: jekyll-theme-chirpy
-stars: 10352
+stars: 10356
 description: |-
     A minimal, responsive, and feature-rich Jekyll theme for technical writing.
 url: https://github.com/cotes2020/jekyll-theme-chirpy
