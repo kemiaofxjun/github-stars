@@ -1,6 +1,6 @@
 ---
 project: kiss-translator
-stars: 13754
+stars: 13829
 description: |-
     A simple, open source bilingual translation extension & Greasemonkey script (一个简约、开源的 双语对照翻译扩展 & 油猴脚本)
 url: https://github.com/fishjar/kiss-translator
@@ -16,7 +16,11 @@ url: https://github.com/fishjar/kiss-translator
 
 一个简约、开源的 [双语对照翻译扩展 & 油猴脚本](https://github.com/fishjar/kiss-translator)。
 
-[kiss-translator.webm](https://github.com/fishjar/kiss-translator/assets/1157624/f7ba8a5c-e4a8-4d5a-823a-5c5c67a0a47f)
+<a href="https://www.bilibili.com/video/BV17rUhzxESo">
+  <img src="docs/images/bilibili-tutorial.jpg" width="640" alt="在 B 站观看简约翻译功能介绍与使用教程（2 分 24 秒）" />
+</a>
+
+[简约翻译功能介绍与使用教程（B 站，02:24）](https://www.bilibili.com/video/BV17rUhzxESo)
 
 ## 感谢以下赞助商对本项目的支持
 
@@ -73,7 +77,7 @@ url: https://github.com/fishjar/kiss-translator
 
 - **智能与自定义规则**：支持网页内容自动识别扫描；提供可视化元素选取器，支持草稿编辑、撤销/重做、翻译范围高亮预览；支持规则订阅、导出分享及个人专业术语库。
 - **配置管理与测试套件**：提供设置全局搜索、系统提示词模板管理、服务连通性测试工具、术语库与字幕断句调试工具。
-- **多端数据同步**：支持通过 [KISS-Worker](https://github.com/fishjar/kiss-worker)（基于 Cloudflare Workers 或 Docker 自建）、标准 WebDAV 协议或 GitHub Gist 进行全量配置跨设备同步，并支持同步数据加密。
+- **多端数据同步**：支持通过 [KISS-Worker](https://github.com/fishjar/kiss-worker)（基于 Cloudflare Workers 或 Docker 自建）、标准 WebDAV 协议、GitHub Gist 或 S3 兼容对象存储（如 AWS S3、Cloudflare R2、MinIO）进行全量配置跨设备同步，并支持同步数据加密。
 - **默认快捷键**（更多扩展命令如截图翻译、仅显示译文、打开完整设置页等可在浏览器扩展快捷键页自定义绑定）：
   - `Alt+Q`：开启/切换网页翻译（扩展全局默认）
   - `Alt+D`：打开独立翻译窗口（扩展全局默认）

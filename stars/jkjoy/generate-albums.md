@@ -1,6 +1,6 @@
 ---
 project: generate-albums
-stars: 3
+stars: 2
 description: |-
     使用github Action + github  pages生成相册网页 Automatically generate photo albums
 url: https://github.com/jkjoy/generate-albums

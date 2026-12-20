@@ -1,6 +1,6 @@
 ---
 project: MiaoYan
-stars: 8886
+stars: 8900
 description: |-
     ⛷ A light, native Markdown notebook for Mac, iPhone and iPad.
 url: https://github.com/tw93/MiaoYan

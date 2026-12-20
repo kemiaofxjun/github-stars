@@ -26,10 +26,10 @@ url: https://github.com/jctaoo/ClashConfig
 
 ## ⚡ 快速开始
 
-打开 [https://clash.jctaoo.com](https://clash.jctaoo.com) 来使用, 或者将原始订阅链接转换为 base64 编码后，直接使用下面的链接作为订阅 URL
+打开 [配置页面](https://clash.jctaoo.com) 生成链接，或将原始订阅地址作为 `sub` 参数传入。手动拼接时，请用 `encodeURIComponent` 对整个原始地址编码一次。
 
 ```txt
-https://clash.jctaoo.com/sub?sub=<base64-encoded-url>
+https://clash.jctaoo.com/sub?sub=https%3A%2F%2Fexample.com%2Fsub%3Ftoken%3Dabc
 ```
 
 > 更进一步，可以使用基于 token 管理的配置获取 API，支持筛选节点等功能，参考下方 API 指南
@@ -69,9 +69,12 @@ Use tags: with_gvisor
 
 **功能**: 将机场订阅地址转换为优化后的 Clash 配置
 
-**参数**:
+网页在浏览器本地生成 `/sub?p=1.…` 链接。参数按固定顺序排列，落地代理按列存放，统一使用 Deflate Raw 压缩后以无填充 Base64URL 编码。生成链接需要浏览器支持 `CompressionStream("deflate-raw")`。链接未加密，拿到链接或二维码的人可以还原原始订阅地址和落地凭据。
 
-- `sub` (必需): Base64 编码的订阅 URL
+`p` 只能出现一次，不能与其他参数混用。列式数据在压缩前和解压后均不得超过 64 KiB。手动构造链接时仍可使用以下明文参数。
+
+- `sub` (必需): 原始订阅 URL，由查询参数工具编码
+- `landing`（可选，可重复）每个参数传入一个 [SOCKS5 落地代理](#落地代理) JSON 对象，仅在开启配置优化时生效。
 - `convert` (可选): 是否进行配置优化，默认 `true`，设置为 `false` 则原样返回上游订阅并转换为客户端需要的格式
 - `regions` (可选): 基于地区节点过滤，使用逗号分隔，如：`HK,US,JP`
 - `rate` (可选): 基于计费倍率过滤，只保留计费倍率小于等于该值的节点，默认为空
@@ -86,8 +89,8 @@ Use tags: with_gvisor
 **使用示例**:
 
 ```txt
-https://clash.jctaoo.com/sub?sub=<base64-encoded-url>
-https://clash.jctaoo.com/sub?sub=<base64-encoded-url>&convert=false
+https://clash.jctaoo.com/sub?sub=https%3A%2F%2Fexample.com%2Fsub%3Ftoken%3Dabc
+https://clash.jctaoo.com/sub?sub=https%3A%2F%2Fexample.com%2Fsub%3Ftoken%3Dabc&convert=false
 ```
 
 ### 2. `/:token` - Token 订阅
@@ -137,10 +140,10 @@ https://clash.jctaoo.com/sk-your-token
 
 | 功能 / 配置 | 当前项目行为 | 能力范围与适配边界 |
 | --- | --- | --- |
-| 落地代理：`dialer-proxy` | Mihomo 和 Stash 共用 SOCKS5 落地节点与独立选择组，前置引用机场地区组；Stash 分支同时为落地域名生成 DNS 策略，并移除生成的 SVG 图标 | [Mihomo 支持](https://wiki.metacubex.one/config/proxies/dialer-proxy/)；[Stash 支持节点或策略组作为前置](https://stash.wiki/proxy-protocols/dialer-proxy)，要求 iOS/tvOS 3.2.5+、macOS 4.1+。服务按 User-Agent 识别客户端，未校验版本；Stash 配置生成与 Token 路由已覆盖测试，尚未实机验证出口连通性 |
+| 落地代理：`dialer-proxy` | Mihomo 和 Stash 共用 SOCKS5 落地节点与独立选择组，前置引用机场地区组；落地域名沿用现有 DNS 规则，Stash 分支移除生成的 SVG 图标 | [Mihomo 支持](https://wiki.metacubex.one/config/proxies/dialer-proxy/)；[Stash 支持节点或策略组作为前置](https://stash.wiki/proxy-protocols/dialer-proxy)，要求 iOS/tvOS 3.2.5+、macOS 4.1+。服务按 User-Agent 识别客户端，未校验版本；Stash 配置生成与 Token 路由已覆盖测试，尚未实机验证出口连通性 |
 | `strict` DNS 方案：境外默认 DNS、国内域名分流及直连出口 DNS | Mihomo 分支输出 `direct-nameserver`、`direct-nameserver-follow-policy` 和国内集合的 `nameserver-policy`；Stash 分支目前固定使用国内 DNS | 这是当前生成器两套方案的差异。Mihomo 的字段含义见 [DNS 文档](https://wiki.metacubex.one/config/dns/)；不能仅据本项目的回退处理断言 Stash 无法实现类似 DNS 分流 |
-| DNS 查询跟随路由 | Mihomo 使用 `respect-rules: true`；Stash 使用 `follow-rule: true` | 两者均有相应能力，字段不同，分别见 [Mihomo DNS](https://wiki.metacubex.one/config/dns/) 与 [Stash DNS](https://stash.wiki/features/dns-server)；不能把 `respect-rules` 这个字段名等同于所有客户端的通用格式 |
-| 代理服务器域名的专用 DNS | Mihomo 输出 `proxy-server-nameserver`；Stash 分支目前把每个代理服务器域名加入 `nameserver-policy` | [现行 Stash 文档](https://stash.wiki/features/dns-server) 已列出 `proxy-server-nameserver`，要求 iOS/tvOS 3.6+、macOS 4.3+。项目尚未按这些版本切换为该字段 |
+| DNS 查询跟随路由 | [Mihomo](https://wiki.metacubex.one/config/dns/) 使用 `respect-rules: true`，兼容分支改为给普通 DNS 上游追加 `#RULES` 或 `&RULES`。 [Stash](https://stash.wiki/features/dns-server) 保持 `follow-rule: true` | 机场 DNS 上游按域名或 IP 优先直连，访问同一地址的其他连接也会直连 |
+| 代理服务器域名的专用 DNS | [Mihomo 1.19.20+](https://github.com/MetaCubeX/mihomo/blob/v1.19.20/config/config.go)、内核版本未知的 Mihomo 客户端和 [Stash 5.1+](https://stash.wiki/features/dns-server) 使用节点专用字段 | Stash 旧版或版本未知、旧版 Mihomo 裸核有匹配策略时，使用普通 `nameserver-policy`，也会影响同域名的应用查询 |
 | DNS 的 `geosite:` 集合引用 | Mihomo 在 `fake-ip-filter`、`nameserver-policy` 中直接引用集合；Stash 分支读取 geosite 数据中的 `private`、`connectivity-check` 并展开域名条目 | [现行 Stash 文档](https://stash.wiki/features/dns-server) 也支持这些 DNS 集合引用。当前展开属于保留的适配方式，不应写成所有 Stash 版本都不支持 `geosite:`；这里也没有展开路由中的全部 `GEOSITE` 规则 |
 | 路由中的 `GEOSITE`、`AND`、`NOT` | 两个分支共用规则生成器，直接保留域名集合规则和逻辑规则 | [Mihomo 路由文档](https://wiki.metacubex.one/config/rules/) 和 [Stash 规则文档](https://stash.wiki/rules/rule-types) 均列出这些规则能力。这些规则没有转换为旧 Clash 的兼容格式 |
 | QUIC 拦截中的 `NETWORK,UDP` | 启用禁用 QUIC 选项时，两个分支都输出包含 `DST-PORT,443`、`NETWORK,UDP` 和 `GEOSITE`/`GEOIP` 的组合规则 | 规则按 Mihomo 语法生成。[Stash 文档的 QUIC 示例](https://stash.wiki/rules/rule-types) 使用 `SCRIPT` 判断 `network` 和 `dst_port`；本项目没有转成该写法，尚未确认现有组合规则在 Stash 上的兼容性 |
@@ -150,6 +153,8 @@ https://clash.jctaoo.com/sk-your-token
 | 策略组 SVG 图标 | Mihomo 分支保留 SVG `icon`；Stash 分支删除生成的 SVG 图标 | 这是客户端显示适配。[Stash 图标文档](https://stash.wiki/configuration/proxy-group-icon) 列出的格式为 JPG、PNG；本项目没有生成对应的替代图片 |
 | 自动补充 TUN 配置 | ClashX.Meta 写入 macOS 的 `utun6`、`gVisor` 等配置；Windows 裸 Mihomo 写入 `Mihomo` 设备、`gvisor`、自动路由和严格路由等配置；其他客户端没有这个自动补充分支 | 属于客户端和平台差异。TUN 本身并非 Mihomo 独有，旧 Clash Premium 的 [历史功能列表](https://en.clash.wiki/premium/introduction.html) 也包含 TUN；当前项目没有为所有客户端生成统一 TUN 配置 |
 | 裸核心控制接口与面板 | 识别为裸 Mihomo 时，补充 `external-controller`、`external-ui`、`external-ui-url`、`external-ui-name` 和 `external-controller-cors`，使用 zashboard | 当前自动配置面向裸 Mihomo。外部控制接口这个概念不等于 Mihomo 独有；具体面板下载和 CORS 字段按 [Mihomo 全局配置](https://wiki.metacubex.one/config/general/) 生成 |
+
+两种订阅模式均从非空的 `proxy-server-nameserver-policy` 提取匹配机场节点的规则，缺失或为空时才读取 `nameserver-policy`。支持精确域名、`+.` 后缀和 `*.` 单级通配。未命中的机场节点优先使用机场的 `proxy-server-nameserver`，机场未指定时使用国内 DoH。兼容模式下，Mihomo 和 Stash 均为未命中的机场节点逐域写入默认 DNS。命中后解析失败不会自动加入公共 DNS。
 
 ### 旧 Clash 的链式代理
 
@@ -241,15 +246,19 @@ pnpm run cli list
 - **KV Key 格式**: `kv:{SHA256(用户Token)}`
 - **存储值**: JSON 格式的 `ClashSubInformation` 对象
 
-### Token 落地代理
+### 落地代理
 
-Mihomo 和 Stash 均可通过 Token 配置中的可选 `landingProxies` 数组使用落地代理。Stash 的版本要求见 [内核能力与当前适配范围](#core-compatibility)。运行 `pnpm run cli update sk-your-token`，在现有 JSON 中加入以下字段；`pnpm run cli add` 也可以选择通过编辑器配置落地数组。
+Mihomo 和 Stash 在两种订阅模式下共用 `landingProxies` 数组。Stash 的版本要求见 [内核能力与当前适配范围](#core-compatibility)。
+
+- **无 Token**：在首页开启「配置优化」，选择「节点设置」→「添加落地」，填写名称、落地地区、前置地区、服务器和端口。落地地区默认「独立成组」，选择具体地区即可归组。可添加多条，移除所有条目即可停用。旧版带 `landingProxies` 参数的链接需重新生成。
+- **有 Token**：运行 `pnpm run cli update sk-your-token`，在现有 JSON 中加入以下字段。运行 `pnpm run cli add` 时也可以通过编辑器配置落地数组。
 
 ```json
 {
   "landingProxies": [
     {
-      "name": "🇸🇬 新加坡落地",
+      "name": "新加坡落地1",
+      "region": "sg",
       "viaRegion": "hk",
       "proxy": {
         "type": "socks5",
@@ -266,15 +275,29 @@ Mihomo 和 Stash 均可通过 Token 配置中的可选 `landingProxies` 数组�
 
 这只是需要新增的字段，编辑时保留原有的 `token`、`url`、`filter` 等字段。保存后继续使用原来的 Token 订阅链接。
 
-- `name` 是独立落地选择组的名称；对应节点名称自动生成为 `${name}节点`，两者都不能与已有节点或策略组重名。
+手动构造无 Token 链接时，按顺序追加上方数组中的每个对象。将原始订阅地址直接传给 `URLSearchParams`，由它统一编码参数值。
+
+```ts
+const params = new URLSearchParams({ sub: subscriptionUrl });
+for (const landing of landingProxies) {
+  params.append("landing", JSON.stringify(landing));
+}
+const path = `/sub?${params.toString()}`;
+```
+
+网页按完整订阅 URL 的字节数检查长度。超过 2,953 字节时隐藏二维码，超过 8,000 字节时提示兼容性风险，超过 16,384 字节时停止生成可导入链接。长链接建议改用 Token。
+
+- `region` 是可选的落地地区，支持与 `viaRegion` 相同的地区代码。设置后，`name` 就是节点名。例如把「新加坡落地1」和「新加坡落地2」都设为 `"region": "sg"`，两者会出现在「🇸🇬 新加坡落地」组中，可以分别使用香港和日本前置。落地地区无需有同地区的机场节点。
+- 节点名始终使用 `name`。省略 `region` 时生成名为 `${name}组` 的独立选择组。节点名和组名不能与其他节点或策略组重名。
 - `viaRegion` 是前置机场地区，支持 `hk`、`mo`、`jp`、`tw`、`sg`、`us`、`gb`、`de`、`fr`、`nl`、`kr`、`au`、`ca`，大小写均可。前置地区仍须满足 Token 的地区、倍率和名称过滤条件；筛选后为空会返回配置错误。
 - 首版落地协议为 `socks5`，`server` 支持域名或 IP，`port` 必须为 1–65535 的整数；`username`、`password` 可选。`udp` 默认关闭，启用后还需前置节点与落地服务共同支持 UDP。
-- 多个落地分别生成独立选择组，加入国外媒体、AI、Google AI、Bybit、PikPak、电报、谷歌、苹果、微软九个业务组。更新订阅后，在客户端中为需要的业务选择落地组；原来的默认选项顺序保持不变。
+- 落地组按首次出现的顺序追加到「节点选择」和九个业务组（国外媒体、AI、Google AI、Bybit、PikPak、电报、谷歌、苹果、微软）的末尾，每组只出现一次。组内节点保持配置顺序。
+- 更新订阅后，在「模式选择」中选「节点选择」，再选落地组，即可让跟随该模式的流量使用这个出口。也可以在 AI Services 等业务组中单独指定落地组。
 - 示例链路为：`本机 → 香港机场节点 → 新加坡 SOCKS5 落地 → 目标网站`。具体香港前置节点在“🇭🇰 香港节点”组中选择。
 - 启用落地后，延迟选优、故障转移和负载均衡会同时纳入机场节点与落地节点。落地节点不进入普通地区组，前置地区组仍只包含筛选后的机场节点。
 - 删除 `landingProxies` 字段或设为 `[]` 可停用。Mihomo 和 Stash 使用相同的落地配置格式，无需为客户端分别维护 Token 配置。
 
-落地配置仅通过 Token 管理，`/sub` 的 URL 参数和网页表单不提供此入口。持有 Token 订阅链接的人可以获取包含落地凭据的生成配置。
+**请勿公开分享订阅链接或二维码。** 无 Token 模式下，落地账号和密码以明文写入 URL 参数，可能留在访问日志和浏览历史中。Token 模式将落地配置存入 KV，持有订阅链接的人仍可下载包含凭据的配置。
 
 实现使用 Mihomo 与 Stash 均支持的节点级 `dialer-proxy`，分别参见 [Mihomo 代理链](https://wiki.metacubex.one/config/proxies/dialer-proxy/)、[Mihomo SOCKS5 出站配置](https://wiki.metacubex.one/config/proxies/socks/) 与 [Stash 代理链](https://stash.wiki/proxy-protocols/dialer-proxy)。
 
@@ -314,7 +337,7 @@ pnpm run cli delete sk-your-token
 
 | 参数 | 字段 | 说明 | 默认值 | 是否必填 |
 | --- | --- | --- | --- | --- |
-| 订阅链接 | `sub` | base64 编码的订阅 URL | 无 | ✅ |
+| 订阅链接 | `sub` | 原始订阅 URL | 无 | ✅ |
 | 是否进行配置优化 | `convert` | false 原样返回上游订阅并转换为客户端需要的格式 | true | ❌ |
 | 基于地区节点过滤 | `regions` | 用逗号分隔，如：HK,US,JP | 无 | ❌ |
 | 基于计费倍率过滤 | `rate` | 只保留计费倍率小于等于该值的节点 | 无 | ❌ |
@@ -341,7 +364,7 @@ pnpm run cli delete sk-your-token
 
 ### 前置要求
 
-1. 安装 Node.js 和 `pnpm`（请先安装 Node.js，然后参见 [pnpm](https://pnpm.io) 获取 pnpm 安装说明）
+安装 Node.js 和 [pnpm](https://pnpm.io)。Vite 启动开发服务和构建时会运行 Node.js 脚本，生成页头字标的 WOFF2 子集。输入字体来自 [Caveat](https://github.com/googlefonts/caveat/tree/59745e818ef7973e11e70cb1358d0e902b56c5fc)，许可证见 [OFL](public/caveat.OFL.txt)。
 
 ### 开发步骤
 
@@ -383,6 +406,20 @@ pnpm run cli delete sk-your-token
 pnpm test
 pnpm run test:watch
 ```
+
+### 订阅转换快照
+
+`pnpm test` 会用脱敏订阅 [airport.yaml](tests/fixtures/airport.yaml) 生成完整 YAML，与 [已保存的快照](tests/__snapshots__/) 逐字比较，包括规则顺序。新旧 Mihomo、新旧 Stash 和两种落地代理场景还会比较无 Token 请求与 Token 缓存命中的输出。Clash Verge 场景单独检查节点过滤、直连 DNS 和路由选项。
+
+只运行快照测试可执行 `pnpm exec vitest run tests/conversion-snapshots.test.ts`。遇到差异先检查失败输出。确认转换行为需要改变后，再更新快照并审阅差异。
+
+```bash
+pnpm exec vitest run tests/conversion-snapshots.test.ts -u
+git diff -- tests/__snapshots__/
+pnpm test
+```
+
+新增场景时请一并提交对应的 YAML。快照会保留完整节点信息，只使用脱敏订阅和虚构凭据。
 
 ## 🎯 TODO
 

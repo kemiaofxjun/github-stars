@@ -1,6 +1,6 @@
 ---
 project: varharrie.github.io
-stars: 3672
+stars: 3670
 description: |-
     :blue_book: Personal blog site based on github issues.
 url: https://github.com/varHarrie/varharrie.github.io

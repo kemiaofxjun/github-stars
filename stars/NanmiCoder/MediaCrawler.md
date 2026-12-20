@@ -1,6 +1,6 @@
 ---
 project: MediaCrawler
-stars: 72016
+stars: 71875
 description: |-
     该项目已永久停止维护，所有历史代码已彻底删除。This project is permanently discontinued and all source code has been deleted.
 url: https://github.com/NanmiCoder/MediaCrawler
