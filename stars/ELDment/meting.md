@@ -1,6 +1,6 @@
 ---
 project: meting
-stars: 480
+stars: 484
 description: |-
     🍰 聚合音乐 API 框架，已接入网易云音乐、QQ 音乐、酷狗音乐和酷我音乐
 url: https://github.com/ELDment/meting

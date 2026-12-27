@@ -1,6 +1,6 @@
 ---
 project: Netease_url
-stars: 3160
+stars: 3180
 description: |-
     网易云无损解析
 url: https://github.com/Suxiaoqinx/Netease_url

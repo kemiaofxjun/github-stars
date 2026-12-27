@@ -1,6 +1,6 @@
 ---
 project: Meting
-stars: 2237
+stars: 2242
 description: |-
     :cake: Wow, such a powerful music API framework
 url: https://github.com/metowolf/Meting

@@ -1,6 +1,6 @@
 ---
 project: hugo-theme-stack
-stars: 6484
+stars: 6491
 description: |-
     Card-style Hugo theme designed for bloggers
 url: https://github.com/CaiJimmy/hugo-theme-stack

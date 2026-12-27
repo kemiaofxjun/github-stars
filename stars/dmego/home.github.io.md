@@ -1,6 +1,6 @@
 ---
 project: home.github.io
-stars: 947
+stars: 945
 description: |-
     个人主页
 url: https://github.com/dmego/home.github.io
